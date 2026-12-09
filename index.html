@@ -3,55 +3,217 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DiamondX | Premium Top Up</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diamond Premium Store</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px;background:#111a2c;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #283650}
-.logo{font-size:23px;font-weight:900;color:#ffc83d}
-.logo span{color:white}
-.container{max-width:1050px;margin:auto;padding:20px}
-.hero{text-align:center;padding:38px 10px;background:linear-gradient(135deg,#172747,#101324);border-radius:20px;margin-bottom:25px}
-.hero h1{font-size:32px;color:#ffcf46}
-.hero p{color:#c4cee0}
-.card{background:#151e31;padding:22px;border:1px solid #293751;border-radius:16px;margin-bottom:20px}
-h2{color:#ffd04b}
-input,select{width:100%;padding:15px;margin:8px 0;background:#0b1425;color:white;border:1px solid #344460;border-radius:9px}
-button{border:0;padding:13px 18px;background:#ffca3a;color:#171717;font-weight:bold;border-radius:9px;cursor:pointer}
-button:hover{background:#ffe08a}
-.full{width:100%;margin-top:12px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
-.nav button{flex:1}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.pkg{background:#202e48;border:2px solid #34445f;padding:19px 8px;text-align:center;border-radius:13px;cursor:pointer}
-.pkg strong{display:block;color:#ffce43;font-size:21px;margin-bottom:9px}
-.pkg.selected{border-color:#ffcf43;background:#35415a}
-.pkg p{margin:5px;color:#d9e0ef}
-.hidden{display:none}
-.notice{font-size:12px;color:#aebbd0;line-height:1.6}
-.order{background:#202e48;padding:15px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
-footer{text-align:center;padding:25px;color:#8d9ab0}
-@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:25px}}
+body{margin:0;background:#080b13;color:white;font-family:Arial,sans-serif}
+header{background:#111827;padding:20px;text-align:center;border-bottom:2px solid #eab308}
+header h1{color:#facc15;margin:0}
+.container{max-width:1000px;margin:auto;padding:18px}
+.card{background:#131d30;border:1px solid #293952;border-radius:14px;padding:20px;margin:18px 0}
+h2{color:#facc15}
+input,select{width:100%;padding:13px;margin:8px 0;background:#080f1e;color:white;border:1px solid #394b68;border-radius:8px}
+button{padding:13px;background:#eab308;color:#111;border:0;border-radius:8px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px}
+button:hover{background:#fde047}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.package{background:#1c2a43;padding:17px;text-align:center;border:2px solid #344766;border-radius:12px;cursor:pointer}
+.package.active{border-color:#facc15}
+.package h3{color:#facc15}
+.hidden{display:none!important}
+.small{font-size:12px;color:#aab6ca;line-height:1.6}
+.stat{background:#1b2942;padding:16px;border-radius:10px}
+.stat strong{font-size:23px;color:#facc15}
+footer{text-align:center;padding:25px;color:#9aa6ba}
+nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:15px;background:#101827}
+nav a{color:white;text-decoration:none}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
 
+<header>
+<h1>👑 DIAMOND KING STORE</h1>
+<p>PREMIUM FREE FIRE TOP-UP STORE</p>
+</header>
+
+<!-- LOGIN PAGE -->
+<div class="container" id="loginPage">
+<div class="card">
+<h2>🔐 LOGIN TO YOUR STORE</h2>
+<p>Welcome to Diamond King Store</p>
+
+<input type="email" id="email" placeholder="Enter Your Email">
+<input type="password" id="password" placeholder="Enter Your Password">
+
+<button onclick="login()">LOGIN NOW</button>
+<p id="loginMessage"></p>
+
+<p class="small">
+Demo login only. For production, connect a secure authentication service.
+Never enter your real Gmail password here.
+</p>
+</div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<nav>
+<a href="#home">HOME</a>
+<a href="#packages">DIAMONDS</a>
+<a href="#order">ORDER</a>
+<a href="#track">TRACK ORDER</a>
+<a href="#admin">ADMIN</a>
+</nav>
 
 <div class="container">
-  <h2>Email Login </h2>
 
-  <form action="https://submit-form.com/DhnLHhLWv"
-        method="POST">
+<section id="home" class="card">
+<h2>👑 Welcome to Diamond King Store</h2>
+<p>Choose your Free Fire diamond package.</p>
+<p class="small">Independent top-up store. Not affiliated with Garena.</p>
+</section>
 
-    <input
-      type="email"
-      name="email"
-      placeholder="Enter your email"
-      required
-    >
+<section class="card">
+<h2>🎮 Player Details</h2>
+<input id="uid" placeholder="Enter Free Fire Player UID">
+<input id="player" placeholder="Player Name (Optional)">
+</section>
 
-    <input
+<section id="packages" class="card">
+<h2>💎 Diamond Packages</h2>
+<div class="grid" id="packageGrid"></div>
+</section>
+
+<section id="order" class="card">
+<h2>💳 Payment Details</h2>
+<p>Package: <b id="chosen">None</b></p>
+<p>Amount: <b id="amount">PKR 0</b></p>
+
+<select id="payment">
+<option value="">Select Payment Method</option>
+<option>JazzCash</option>
+<option>Easypaisa</option>
+</select>
+
+<input id="transaction" placeholder="Transaction Reference (Optional)">
+
+<form id="orderForm" action="https://submit-form.com/DhnLHhLWv" method="POST">
+
+<input type="hidden" name="Player UID" id="formUid">
+<input type="hidden" name="Player Name" id="formPlayer">
+<input type="hidden" name="Diamond Package" id="formPackage">
+<input type="hidden" name="Amount" id="formAmount">
+<input type="hidden" name="Payment Method" id="formPayment">
+<input type="hidden" name="Transaction Reference" id="formTransaction">
+<input type="hidden" name="_subject" value="New Diamond King Store Order">
+
+<button type="submit">SUBMIT ORDER</button>
+</form>
+
+<p class="small">Submitting an order does not confirm payment or diamond delivery.</p>
+</section>
+
+<section id="track" class="card">
+<h2>📦 Order Tracking</h2>
+<p class="small">Use your order confirmation and contact the store administrator for order status.</p>
+</section>
+
+<section id="admin" class="card">
+<h2>⚙️ Admin Dashboard Preview</h2>
+<div class="grid">
+<div class="stat">Packages<br><strong id="totalPackages">0</strong></div>
+<div class="stat">Selected<br><strong id="adminSelected">0</strong></div>
+<div class="stat">Store<br><strong>DEMO</strong></div>
+</div>
+<p class="small">This is a preview, not a secure admin dashboard. A server database and separate administrator authentication are needed for real customer orders.</p>
+</section>
+
+<button onclick="logout()">LOGOUT</button>
+</div>
+</div>
+
+<footer>
+DIAMOND KING STORE © 2026
+</footer>
+
+<script>
+const packages=[
+{diamonds:35,price:50},
+{diamonds:70,price:100},
+{diamonds:140,price:200},
+{diamonds:355,price:500},
+{diamonds:713,price:1000},
+{diamonds:1426,price:2000},
+{diamonds:2180,price:3000},
+{diamonds:3648,price:5000}
+];
+
+let selected=null;
+
+function login(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password){
+  document.getElementById("loginMessage").textContent="Enter demo login details.";
+  return;
+ }
+
+ document.getElementById("loginPage").classList.add("hidden");
+ document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function logout(){
+ document.getElementById("dashboard").classList.add("hidden");
+ document.getElementById("loginPage").classList.remove("hidden");
+ document.getElementById("email").value="";
+ document.getElementById("password").value="";
+}
+
+const grid=document.getElementById("packageGrid");
+
+packages.forEach(p=>{
+ const el=document.createElement("div");
+ el.className="package";
+ el.innerHTML=`<h3>${p.diamonds} 💎</h3><p>PKR ${p.price}</p>`;
+ el.onclick=()=>{
+  document.querySelectorAll(".package").forEach(x=>x.classList.remove("active"));
+  el.classList.add("active");
+  selected=p;
+  document.getElementById("chosen").textContent=p.diamonds+" Diamonds";
+  document.getElementById("amount").textContent="PKR "+p.price;
+  document.getElementById("adminSelected").textContent=p.diamonds;
+ };
+ grid.appendChild(el);
+});
+
+document.getElementById("totalPackages").textContent=packages.length;
+
+document.getElementById("orderForm").addEventListener("submit",function(e){
+ const uid=document.getElementById("uid").value.trim();
+ const payment=document.getElementById("payment").value;
+
+ if(!uid||!selected||!payment){
+  e.preventDefault();
+  alert("Enter UID, select package and payment method.");
+  return;
+ }
+
+ document.getElementById("formUid").value=uid;
+ document.getElementById("formPlayer").value=document.getElementById("player").value;
+ document.getElementById("formPackage").value=selected.diamonds+" Diamonds";
+ document.getElementById("formAmount").value="PKR "+selected.price;
+ document.getElementById("formPayment").value=payment;
+ document.getElementById("formTransaction").value=document.getElementById("transaction").value;
+});
+</script>
+
+</body>
+</html>
+
+<input
       type="password"
       placeholder="password"
       val catch required
